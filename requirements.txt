@@ -1,0 +1,8 @@
+# Install with:  py -m pip install -r requirements.txt
+pyserial>=3.5
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+# only needed to run the tests (py -m pytest)
+pytest>=7.0
