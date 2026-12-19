@@ -104,6 +104,20 @@ def parse_lines(lines):
     return samples, bad_count
 
 
+def explain_missing_data(bad_line_count):
+    """
+    Explain why no good readings have arrived yet. If lines ARE arriving but
+    can't be read, the Arduino is almost always running an old sketch (or one
+    with a different baud rate) - not a broken sensor.
+    """
+    if bad_line_count > 0:
+        return ("Data is arriving, but not in the 'millis,raw' format.\n"
+                "Upload strain_logger.ino to the Arduino (the old sketch is still on it,\n"
+                "or the baud rate isn't 115200).")
+    return ("No data is arriving. Check the USB cable, that strain_logger.ino is\n"
+            "uploaded, and that the right port is used (--port).")
+
+
 # ---------------------------------------------------------------------------
 # Finding and opening the serial port
 # ---------------------------------------------------------------------------

@@ -67,6 +67,11 @@ def test_busy_port_gives_friendly_message(monkeypatch):
         data_sources.open_serial_port("COM5")
 
 
+def test_missing_data_message_points_to_old_sketch():
+    assert "Upload strain_logger.ino" in data_sources.explain_missing_data(bad_line_count=50)
+    assert "No data is arriving" in data_sources.explain_missing_data(bad_line_count=0)
+
+
 # --- Logger ----------------------------------------------------------------
 
 def test_timestamp_checker_skips_one_corrupt_time():

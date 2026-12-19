@@ -76,6 +76,8 @@ def create_live_plot(source, window_s, calibration):
             times_ms.append(t_ms)
             raws.append(raw)
         if not times_ms:
+            if source.bad_line_count > 0:   # lines arrive, but none are readable
+                status.set_text(data_sources.explain_missing_data(source.bad_line_count))
             return line, status
 
         newest_ms = times_ms[-1]

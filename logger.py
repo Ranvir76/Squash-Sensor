@@ -169,8 +169,8 @@ def record(source, csv_path, duration_s=None, show_status=True):
                     break
 
                 if row_count == 0 and not warned_no_data and now - start_time > NO_DATA_WARNING_S:
-                    print("\nNo valid readings yet. Check that strain_logger.ino is uploaded,")
-                    print("the Serial Monitor is closed, and the right port is used (--port).")
+                    print("\nNo valid readings yet.")
+                    print(data_sources.explain_missing_data(source.bad_line_count))
                     warned_no_data = True
 
                 if now - last_flush_time >= FLUSH_EVERY_S:
